@@ -96,17 +96,16 @@ These findings represent associations and should not be interpreted as causal ef
 - Survey-design degrees of freedom were limited; regression estimates should be interpreted cautiously.
 - The income-to-poverty ratio is top-coded at 5 in NHANES.
 
-## Reproducibility
+## Reproducibility and syntax documentation
 
-The repository is intended to contain:
+The `syntax/` directory contains two documentation files:
 
-- SPSS syntax used for data preparation and statistical analysis
-- Documentation of variable definitions and coding
-- Aggregated statistical results
-- Figures and tables
-- Project metadata and citation information
+- `syntax/01_data_import_merge_reconstructed.sps` — a reconstructed script documenting the import, sorting and merging workflow for the three NHANES data files. It is provided as a workflow reference and has not been independently validated as a complete executable script.
+- `syntax/recovered_commands_from_output.sps` — statistical command excerpts recovered from the saved SPSS output report. These are not the complete original syntax; some formatting and command details were reconstructed from the report text.
 
-The original NHANES data should be obtained directly from the CDC.
+The complete original SPSS syntax files were not retained. Therefore, these files should be treated as reconstructed documentation, not as a fully validated, end-to-end reproducibility package. Review file paths, variable coding and survey-plan settings before attempting to run them.
+
+Additional project documentation is provided in `DATA_DICTIONARY.md`, `METHODOLOGY.md` and `Results.md`. The original NHANES data should be obtained directly from the CDC.
 
 ## Project status
 
