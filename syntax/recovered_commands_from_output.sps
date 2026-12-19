@@ -1,0 +1,62 @@
+* NHANES Dental Access Analysis
+* Recovered SPSS command excerpts from the SPSS OUTPUT.docx report.
+* These are command excerpts recorded in the output, NOT the complete original
+* .sps syntax file. They do not include the full data-preparation workflow.
+* File paths below are placeholders; update them for your computer.
+* Review before running. The analysis output, not this file, remains the record
+* of the results previously generated.
+
+* ---------------------------------------------------------------------------.
+* 1. FREQUENCIES: cleaned unmet dental care variable
+* Recorded in OUTPUT.docx (16-Dec-2026).
+* ---------------------------------------------------------------------------.
+
+FREQUENCIES
+ VARIABLES=UNMET_CLEAN.
+
+* ---------------------------------------------------------------------------.
+* 2. COMPLEX SAMPLES LOGISTIC REGRESSION
+* Recorded in OUTPUT.docx (16-Dec-2026).
+* Dependent variable: UNMET_CLEAN; predictors: education, insurance, sex,
+* age, and income-to-poverty ratio; domain: AGE30PL.
+* ---------------------------------------------------------------------------.
+
+CSLOGISTIC UNMET_CLEAN(HIGH) BY DMDEDUC2 HIQ011 RIAGENDR
+ WITH RIDAGEYR INDFMPIR
+ /PLAN FILE='C:\PATH\TO\Dental_NHANES_Plan.csaplan'
+ /DOMAIN VARIABLE=AGE30PL US(1.00)
+ /MODEL DMDEDUC2 HIQ011 RIAGENDR RIDAGEYR INDFMPIR
+ /INTERCEPT INCLUDE=YES
+ SHOW=YES
+ /TEST TYPE=F
+ PADJUST=LSD
+ /MISSING CLASSMISSING=EXCLUDE
+ /CRITERIA MXITER=100 MXSTEP=5.
+
+* ---------------------------------------------------------------------------.
+* 3. COMPLEX SAMPLES GENERAL LINEAR MODEL
+* Recorded in OUTPUT.docx (15-Dec-2026).
+* Income-to-poverty ratio by unmet dental care; domain: AGE30PL.
+* ---------------------------------------------------------------------------.
+
+CSGLM INDFMPIR BY UNMET_CLEAN
+ /PLAN FILE='C:\PATH\TO\Dental_NHANES_Plan.csaplan'
+ /DOMAIN VARIABLE=AGE30PL US(1.00)
+ /MODEL UNMET_CLEAN
+ /INTERCEPT INCLUDE=YES
+ SHOW=YES
+ /STATISTICS PARAMETER SE CINTERVAL TTEST
+ /PRINT SUMMARY VARIABLEINFO.
+
+* ---------------------------------------------------------------------------.
+* 4. ADDITIONAL COMPLEX SAMPLES GENERAL LINEAR MODEL EXCERPT
+* Recorded in OUTPUT.docx (15-Dec-2026).
+* Income-to-poverty ratio by OHQ770; domain: AGE30PL.
+* ---------------------------------------------------------------------------.
+
+CSGLM INDFMPIR BY OHQ770
+ /PLAN FILE='C:\PATH\TO\Dental_NHANES_Plan.csaplan'
+ /DOMAIN VARIABLE=AGE30PL US(1.00)
+ /MODEL OHQ770.
+
+* End of recovered command excerpts.
