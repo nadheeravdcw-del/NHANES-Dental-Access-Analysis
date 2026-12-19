@@ -22,17 +22,32 @@ The cleaned outcome variable, `UNMET_CLEAN`, had 8,367 valid observations and 88
 
 These are unweighted frequencies. The percentages describe the valid observations in the frequency analysis and should not be interpreted as nationally representative prevalence estimates.
 
-## 3. Complex Samples Descriptive Estimates
+## 3. Complex Samples Descriptive Prevalence
 
-The logistic regression output reported the following weighted distribution within the adults-aged-30-and-above domain:
+The primary weighted prevalence estimate for unmet dental care among adults aged 30 years and above was obtained from the Complex Samples Tables analysis.
+
+| Measure | Estimate |
+|---|---:|
+| Weighted prevalence of unmet dental care | **17.0%** |
+| Standard error | 0.9 percentage points |
+| 95% confidence interval | **15.1%–19.1%** |
+| Unweighted valid observations | 4,661 |
+| Unweighted observations with unmet dental care | 980 |
+| Unweighted observations without unmet dental care | 3,681 |
+
+This is the primary descriptive prevalence estimate for the adult 30-and-above domain. It accounts for the NHANES survey weight and complex sampling design used in the Complex Samples Tables procedure.
+
+### 3.1 Model-specific weighted outcome distribution
+
+The later Complex Samples logistic regression output reported a separate weighted outcome distribution among records available to that model:
 
 | Outcome | Weighted count | Weighted percentage |
 |---|---:|---:|
 | No unmet dental care | 142,181,604.277 | 83.6% |
 | Unmet dental care | 27,803,254.279 | 16.4% |
-| **Subpopulation total** | **169,984,858.556** | **100.0%** |
+| **Model subpopulation total** | **169,984,858.556** | **100.0%** |
 
-The weighted estimates account for the survey weight and complex sampling design specified in the SPSS plan.
+The **16.4%** figure is specific to the logistic regression output and its model-available records; it is not the primary descriptive prevalence estimate. The 17.0% and 16.4% estimates arise from different analysis populations/denominators and should not be presented as interchangeable.
 
 The weighted mean age was 53.64 years, and the weighted mean family income-to-poverty ratio was 3.2054 in the logistic regression output.
 
