@@ -1,188 +1,84 @@
 # Methodology
 ## NHANES Dental Access Analysis
 
-## 1. Study Design
+## 1. Study design
 
-This project uses a cross-sectional secondary data analysis approach based on publicly available data from the National Health and Nutrition Examination Survey (NHANES), 2017–2018 cycle.
+Independent cross-sectional secondary analysis of NHANES 2017–2018 public-use data. The target population is adults aged 30 years and above.
 
-The analysis examines unmet dental care and its relationship with selected demographic, socioeconomic, and health insurance characteristics.
+## 2. Data source and integration
 
-The target population for the analysis consists of adults aged 30 years and above.
+Three components were used:
+- DEMO_J: demographics and sample weights.
+- OHQ_J: Oral Health Questionnaire.
+- HIQ_J: Health Insurance Questionnaire.
 
-## 2. Data Source
+The files were imported into IBM SPSS Statistics, sorted by `SEQN`, and matched using `SEQN`, with DEMO_J as the base file. The saved output documents 9,254 records in the merged working file.
 
-Data were obtained from three NHANES 2017–2018 components:
+The OHQ component was administered in the home as part of the household interview. CDC documentation therefore recommends interview weights for OHQ analyses. If MEC data are incorporated into a future version, the correct weight must be reassessed.
 
-- DEMO_J — Demographic data.
-- OHQ_J — Oral Health Questionnaire.
-- HIQ_J — Health Insurance Questionnaire.
+## 3. Study population and domain handling
 
-The source files are available through the National Center for Health Statistics (NCHS).
+The target analytic population is adults aged 30 years and above. The saved output documents 4,741 records in a separate adult-only working file.
 
-Official data source: https://www.cdc.gov/nchs/nhanes/
+For design-based domain estimation, the full survey file should be retained and the age group specified as a subpopulation/domain. The recovered Complex Samples commands use `AGE30PL` in the DOMAIN statement. The exact variable name and value coding must be verified in the master SAV file before rerunning. The separate adult-only SAV file should not replace the full design file for domain variance estimation.
 
-## 3. Data Import and Integration
+## 4. Outcome definition
 
-The NHANES XPT files were imported into IBM SPSS Statistics.
+The primary outcome is unmet dental care, based on `OHQ770`: whether the participant needed dental care during the preceding 12 months but could not obtain it.
 
-The demographic, oral health, and health insurance datasets were integrated using the participant sequence number (`SEQN`).
+A derived variable, `UNMET_CLEAN`, retains valid Yes/No responses and excludes Refused (7) and Don't know (9). Its numerical recode and value labels must be confirmed in SPSS. The recovered logistic command includes `UNMET_CLEAN(HIGH)`; therefore, the higher-coded outcome category is the modelled response. Do not assign event direction to the reported coefficients until the value labels have been checked.
 
-The demographic dataset was used as the base file, with the oral health and health insurance datasets matched to it.
+## 5. Explanatory variables
 
-The merged working dataset was saved as:
+- `DMDEDUC2`: educational attainment among adults 20+.
+- `HIQ011`: general health-insurance coverage (not dental insurance).
+- `RIAGENDR`: sex.
+- `RIDAGEYR`: age in years.
+- `INDFMPIR`: family income-to-poverty ratio.
 
-`Dental_Master.sav`
+Special response codes such as refused and don't know must be treated according to the variable-specific codebook and missing-value settings.
 
-The import and merge workflow is documented in the SPSS syntax file.
+## 6. Complex survey design
 
-## 4. Study Population
+The uploaded SPSS Complex Samples plan specifies:
+- Interview weight: `WTINT2YR`.
+- Strata: `SDMVSTRA`.
+- PSU: `SDMVPSU`.
+- One sampling stage.
+- With-replacement (WR) variance estimation.
 
-The analysis population was restricted to adults aged 30 years and above.
+This configuration is consistent with the OHQ household-interview documentation and NCHS guidance describing public-use masked variance units and with-replacement variance estimation. Confirm that the same plan file was selected for each final output table/model before describing the entire analysis as using one consistent plan.
 
-The age-domain indicator `AGE30PL` was used to identify the eligible population.
+## 7. Statistical procedures documented in the output
 
-- Participants aged 30 years and above were included in the target analysis.
-- Participants younger than 30 years were excluded from the target analysis.
+### 7.1 Frequency analysis
 
-The age restriction was handled through the domain specification in the Complex Samples procedures.
+Unweighted frequencies were generated for the cleaned outcome and relevant variables. These frequencies describe the observed valid records and are not nationally representative prevalence estimates.
 
-## 5. Outcome Variable Preparation
+### 7.2 Complex Samples descriptive prevalence
 
-The primary outcome was unmet dental care.
+A Complex Samples Tables procedure estimated the adult-domain weighted prevalence of unmet dental care, with standard error and 95% confidence interval. The saved output reports 17.0% (SE 0.9 percentage points; 95% CI 15.1%–19.1%) with 4,661 unweighted valid observations.
 
-The original NHANES variable `OHQ770` was used to construct the cleaned outcome variable `UNMET_CLEAN`.
+### 7.3 Complex Samples logistic regression
 
-The cleaning procedure involved:
+The recovered command specifies `UNMET_CLEAN` as the dependent variable and education, general health-insurance coverage, sex, age and income-to-poverty ratio as predictors. The domain statement uses `AGE30PL`. The command requests the higher-coded outcome category; verify the outcome recode and reference categories in SPSS before interpreting parameter directions.
 
-- Retaining valid Yes and No responses.
-- Excluding Refused responses (7).
-- Excluding Don't know responses (9).
+### 7.4 Complex Samples general linear model
 
-The resulting variable was used as the dependent variable in the Complex Samples logistic regression analysis.
+The recovered command specifies `INDFMPIR` as the dependent variable and `UNMET_CLEAN` as a factor, within the adult domain. This examines differences in family income-to-poverty ratio across unmet-care categories. Category labels must be checked before assigning group names to parameter estimates.
 
-## 6. Independent Variables
+### 7.5 Secondary oral-health measures
 
-The following variables were included in the documented logistic regression model:
+The project also explores OHQ620, OHQ640 and OHQ680. Report these analyses only with their corresponding sample sizes, weighted estimates and uncertainty measures. Avoid claims of a quantified association where the relevant output table has not been transcribed and verified.
 
-| Variable | Description | Model type |
-|---|---|---|
-| `DMDEDUC2` | Educational attainment | Categorical |
-| `HIQ011` | Health insurance coverage | Categorical |
-| `RIAGENDR` | Gender | Categorical |
-| `RIDAGEYR` | Age in years | Continuous |
-| `INDFMPIR` | Family income-to-poverty ratio | Continuous |
+## 8. Missing data
 
-These variables were selected to examine demographic and socioeconomic characteristics associated with unmet dental care.
+Missingness is variable- and model-specific. The adult-only frequency output reports 78 missing OHQ770 responses and 669 missing INDFMPIR values. The full-file frequency output reports 8,367 valid and 887 missing observations for `UNMET_CLEAN`.
 
-## 7. Complex Survey Design
+The logistic model output reports 4,683 valid and 4,571 invalid records across the full working file; the GLM output reports 7,244 valid and 2,010 invalid. These procedure-level counts must not be described as the adult-domain sample size without checking the SPSS output's domain and case-processing tables.
 
-NHANES uses a complex multistage probability sampling design. The analysis therefore used IBM SPSS Complex Samples procedures.
+## 9. Software and reproducibility
 
-The documented survey design variables were:
+IBM SPSS Statistics was used for data preparation and Complex Samples analysis. The repository contains an import/merge workflow script and command excerpts recovered from the output report. It does not currently contain a verified complete end-to-end analysis syntax file.
 
-| Component | Variable |
-|---|---|
-| Interview sample weight | `WTINT2YR` |
-| Strata | `SDMVSTRA` |
-| Primary sampling units | `SDMVPSU` |
-
-The survey plan was saved as an SPSS Complex Samples plan file.
-
-The final variance-estimation configuration must be verified against the final saved plan before the project is considered fully reproducible. The available SPSS outputs show different SRS estimator settings.
-
-## 8. Statistical Analysis
-
-Statistical analysis was performed using IBM SPSS Statistics.
-
-The documented procedures included:
-
-### 8.1 Descriptive and Frequency Analysis
-
-Frequency analysis was performed to examine the distribution of the cleaned unmet dental care outcome.
-
-The output included:
-
-- Valid observations.
-- Missing observations.
-- Frequency of participants with unmet dental care.
-- Frequency of participants without unmet dental care.
-- Percentage and valid percentage distributions.
-
-### 8.2 Complex Samples Logistic Regression
-
-Complex Samples logistic regression was used to examine the relationship between unmet dental care and the selected independent variables.
-
-**Dependent variable:**
-
-`UNMET_CLEAN`
-
-**Categorical predictors:**
-
-- `DMDEDUC2`
-- `HIQ011`
-- `RIAGENDR`
-
-**Continuous predictors:**
-
-- `RIDAGEYR`
-- `INDFMPIR`
-
-**Analysis domain:**
-
-`AGE30PL`
-
-The analysis used the previously defined Complex Samples plan.
-
-### 8.3 Complex Samples General Linear Model
-
-A Complex Samples General Linear Model procedure was also documented.
-
-The available output shows:
-
-- Dependent variable: `INDFMPIR`
-- Factor: `UNMET_CLEAN`
-- Analysis domain: `AGE30PL`
-
-This procedure was used to examine income-to-poverty ratio differences across unmet dental care categories.
-
-## 9. Missing Data Handling
-
-Missing and special response values were handled according to the variable definitions and SPSS analysis procedures.
-
-For the primary outcome:
-
-- Refused responses were excluded.
-- Don't know responses were excluded.
-- Valid Yes and No responses were retained.
-
-The Complex Samples logistic regression procedure used cases with valid information for the variables required by the model.
-
-Exclusion of an observation from a particular analysis does not necessarily imply deletion from the complete merged dataset.
-
-## 10. Statistical Software
-
-| Software | Purpose |
-|---|---|
-| IBM SPSS Statistics | Data preparation, descriptive analysis and statistical modelling |
-
-Complex Samples procedures were used to account for the survey design information.
-
-## 11. Reproducibility Workflow
-
-The general workflow for reproducing the project is:
-
-1. Obtain the NHANES 2017–2018 source datasets.
-2. Import the required XPT files into SPSS.
-3. Sort datasets using `SEQN`.
-4. Merge demographic, oral health, and health insurance information.
-5. Prepare the cleaned unmet dental care outcome.
-6. Define the adult population domain using `AGE30PL`.
-7. Configure the Complex Samples plan.
-8. Perform descriptive and frequency analysis.
-9. Conduct Complex Samples logistic regression.
-10. Conduct the documented Complex Samples general linear model.
-11. Review the SPSS output and verify the survey design settings.
-
-Local file paths may need to be updated when reproducing the workflow on another computer.
-
-
+A complete reproducibility check requires rerunning the import, merge, recoding, plan setup and all reported procedures in SPSS against the original NHANES XPT files, then comparing the resulting output with the archived tables.
