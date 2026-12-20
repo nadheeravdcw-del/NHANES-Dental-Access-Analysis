@@ -33,7 +33,7 @@ Only public-use, de-identified NHANES data were used. Participant-level working 
 
 The saved SPSS output documents a merged working file of **9,254 records** and an adult-only working file of **4,741 records aged 30–80**. The primary survey-domain analysis is intended to retain the full survey file and define adults aged 30 years and above as a subpopulation, rather than deleting non-domain records before variance estimation.
 
-The original `AGE30PL` text was a syntax typo. It was corrected to `AGE30PLUS` (0 = Below 30; 1 = 30 and above), and the user confirmed that the Complex Samples analyses were rerun with the corrected variable and saved plan; the reported estimates remained unchanged.
+The adult-domain indicator is `AGE30PLUS` (0 = Below 30; 1 = 30 and above). The Complex Samples analyses were rerun using this variable and the saved plan; the reported estimates remained unchanged.
 
 ## Key variables
 
