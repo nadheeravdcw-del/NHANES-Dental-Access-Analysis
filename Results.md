@@ -35,7 +35,7 @@ The saved Complex Samples Tables output reports the following estimate for adult
 | Unweighted observations with unmet dental care | 980 |
 | Unweighted observations without unmet dental care | 3,681 |
 
-This is the primary weighted prevalence estimate transcribed from the saved SPSS output. The uploaded plan specifies `WTINT2YR`, `SDMVSTRA`, `SDMVPSU` and WR variance estimation. The exact plan-to-output linkage should still be checked in SPSS.
+This is the primary weighted prevalence estimate transcribed from the saved SPSS output. The uploaded plan specifies `WTINT2YR`, `SDMVSTRA`, `SDMVPSU` and WR variance estimation. The user confirmed that this saved Complex Samples plan was used for the corrected rerun and that the reported estimates remained unchanged.
 
 ## 4. Complex Samples logistic regression
 
@@ -78,7 +78,7 @@ The output reports statistically significant model effects for education, genera
 
 ### 4.3 Parameter estimates and outcome coding
 
-SPSS Variable View confirms `UNMET_CLEAN` is coded 0 = No unmet dental care and 1 = Unmet dental care. The saved SPSS output explicitly labels **No unmet dental care** as the dependent response category and **Unmet dental care** as the reference category. Therefore, the reported coefficients describe the no-unmet versus unmet contrast. The current SPSS Variable View confirms the numeric labels (0 = no unmet; 1 = unmet), but the saved output's domain syntax uses `AGE30PL`, whereas the current open dataset shows `AGE30PLUS`. The existing output has not been rerun with the corrected domain variable. Interpret the coefficients only in the direction stated by the output; do not present them as odds of unmet dental care.
+SPSS Variable View confirms `UNMET_CLEAN` is coded 0 = No unmet dental care and 1 = Unmet dental care. The saved SPSS output explicitly labels **No unmet dental care** as the dependent response category and **Unmet dental care** as the reference category. Therefore, the reported coefficients describe the no-unmet versus unmet contrast. The original `AGE30PL` was a syntax typo; the user corrected it to `AGE30PLUS` (1 = 30 and above), reran the Complex Samples analyses using the saved plan, and confirmed that the reported estimates remained unchanged. Interpret coefficients in the direction stated by the SPSS output; do not present them as odds of unmet dental care.
 
 ## 5. Complex Samples General Linear Model
 
@@ -115,4 +115,4 @@ The project includes OHQ620 (mouth pain), OHQ640 (difficulty with usual activiti
 
 The output supports reporting a 17.0% adult-domain weighted prevalence estimate and the listed model-level tests. It does not justify causal conclusions. General health-insurance coverage should not be described as dental-insurance coverage.
 
-The regression output has limited design degrees of freedom. The numeric outcome labels and current adult-domain variable coding have been checked in the supplied Variable View screenshot. The saved model's response/reference category is now identified from its parameter table. Whether the prior output used the same adult-domain variable as the current dataset, and the exact plan used for each procedure, remain verification items. The results should be regarded as a documented analysis of saved SPSS output, not as a fully independently reproduced analysis.
+The regression output has limited design degrees of freedom. The numeric outcome labels, corrected adult-domain variable, rerun, and saved plan have been confirmed by the user. The saved model's response/reference category is identified from its parameter table. The results are documented from saved SPSS output and a user-confirmed rerun; the complete end-to-end workflow has not been independently reproduced from raw NHANES XPT files.
