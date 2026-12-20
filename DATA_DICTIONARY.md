@@ -61,7 +61,7 @@ Codes: 1=Yes, 2=No, 7=Refused, 9=Don't know. This variable measures general heal
 
 ### `UNMET_CLEAN`
 
-Derived from `OHQ770` by retaining valid Yes/No responses and excluding refused/don't-know responses. SPSS Variable View confirms value labels: 0 = No unmet dental care; 1 = Unmet dental care. Thus `UNMET_CLEAN(HIGH)` requests unmet dental care as the modelled event.
+Derived from `OHQ770` by retaining valid Yes/No responses and excluding refused/don't-know responses. SPSS Variable View confirms value labels: 0 = No unmet dental care; 1 = Unmet dental care. The saved logistic output labels **No unmet dental care** as the dependent response category and **Unmet dental care** as the reference category. Interpret its coefficients as the no-unmet versus unmet contrast.
 
 ### Adult domain indicator
 
@@ -83,13 +83,13 @@ The uploaded `.csaplan` file specifies:
 ## 8. Model variables
 
 The recovered logistic-regression command specifies:
-- Outcome: `UNMET_CLEAN` (0 = no unmet dental care; 1 = unmet dental care), with the command option `(HIGH)`; unmet dental care is the event.
+- Outcome: `UNMET_CLEAN` (0 = no unmet dental care; 1 = unmet dental care), with the command option `(HIGH)`; the saved output identifies No unmet dental care as the dependent response category and Unmet dental care as the reference category.
 - Categorical predictors: `DMDEDUC2`, `HIQ011`, `RIAGENDR`.
 - Continuous predictors: `RIDAGEYR`, `INDFMPIR`.
 - Domain: `AGE30PLUS = 1` (30 and above).
 - Plan: `Dental_NHANES_Plan.csaplan`.
 
-Because `(HIGH)` requests the higher-coded outcome category, the verified labels mean unmet dental care is the modelled event. Confirm reference categories and parameter-table coding before interpreting coefficient direction.
+The saved SPSS parameter table identifies No unmet dental care as the dependent response category and Unmet dental care as the reference category. The coefficients therefore represent the no-unmet versus unmet contrast.
 
 ## 9. Missing data and sample counts
 
