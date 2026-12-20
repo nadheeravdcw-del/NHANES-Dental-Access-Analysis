@@ -20,13 +20,13 @@ The files were imported into IBM SPSS Statistics, sorted by `SEQN`, and matched 
 
 The target analytic population is adults aged 30 years and above. The saved output documents 4,741 records in a separate adult-only working file.
 
-For design-based domain estimation, the full survey file should be retained and the age group specified as a subpopulation/domain. The SPSS Variable View confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered Complex Samples command excerpt has been corrected to use `AGE30PLUS` with `US(1.00)`. This checks the displayed dataset variable. The separate adult-only SAV file should not replace the full design file for domain variance estimation.
+For design-based domain estimation, the full survey file should be retained and the age group specified as a subpopulation/domain. The SPSS Variable View confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered Complex Samples command excerpt has been corrected to use `AGE30PLUS` with `US(1.00)`. However, the saved 15-Dec logistic output records `AGE30PL` in its original DOMAIN syntax. The current screenshot confirms `AGE30PLUS` in the open dataset, but the saved estimates have not been rerun using this corrected name. The separate adult-only SAV file should not replace the full design file for domain variance estimation.
 
 ## 4. Outcome definition
 
 The primary outcome is unmet dental care, based on `OHQ770`: whether the participant needed dental care during the preceding 12 months but could not obtain it.
 
-A derived variable, `UNMET_CLEAN`, retains valid Yes/No responses and excludes Refused (7) and Don't know (9). SPSS Variable View confirms `UNMET_CLEAN`: 0 = no unmet dental care and 1 = unmet dental care. The recovered logistic command includes `UNMET_CLEAN(HIGH)`, so unmet dental care is the modelled event. Reference categories and parameter-table coding still need checking before interpreting coefficient direction.
+A derived variable, `UNMET_CLEAN`, retains valid Yes/No responses and excludes Refused (7) and Don't know (9). SPSS Variable View confirms `UNMET_CLEAN`: 0 = no unmet dental care and 1 = unmet dental care. The saved logistic output explicitly labels No unmet dental care as the dependent response category and Unmet dental care as the reference category. The reported coefficients therefore describe the no-unmet versus unmet contrast. This output label, rather than an assumption based on the command option, governs interpretation.
 
 ## 5. Explanatory variables
 
@@ -61,7 +61,7 @@ A Complex Samples Tables procedure estimated the adult-domain weighted prevalenc
 
 ### 7.3 Complex Samples logistic regression
 
-The recovered command specifies `UNMET_CLEAN` as the dependent variable and education, general health-insurance coverage, sex, age and income-to-poverty ratio as predictors. The corrected recovered command uses `AGE30PLUS = 1` (30 and above). The command requests the higher-coded outcome category, which is confirmed as unmet dental care; reference categories still need checking before interpreting parameter directions.
+The recovered command specifies `UNMET_CLEAN` as the dependent variable and education, general health-insurance coverage, sex, age and income-to-poverty ratio as predictors. The corrected recovered command uses `AGE30PLUS = 1` (30 and above). The saved parameter table identifies No unmet dental care as the dependent response category and Unmet dental care as the reference category; the reported coefficients describe this contrast.
 
 ### 7.4 Complex Samples general linear model
 
