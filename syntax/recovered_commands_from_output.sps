@@ -18,9 +18,13 @@ FREQUENCIES
 * 2. COMPLEX SAMPLES LOGISTIC REGRESSION
 * Recorded in OUTPUT.docx (16-Dec-2026).
 * Dependent variable: UNMET_CLEAN (0 = no unmet care; 1 = unmet care).
-* HIGH models category 1 (unmet care) as the event.
+* Saved SPSS output labels No unmet dental care as the dependent response
+* category and Unmet dental care as the reference category. The reported
+* coefficients therefore describe the no-unmet versus unmet contrast.
 * Predictors: education, insurance, sex, age, and income-to-poverty ratio.
-* Domain: AGE30PLUS = 1 (30 and above).
+* Current dataset Variable View: AGE30PLUS (0 = below 30; 1 = 30+).
+* IMPORTANT: saved 15-Dec output syntax records AGE30PL, so estimates must
+* be rerun with the current verified variable before treating them as aligned.
 * ---------------------------------------------------------------------------.
 
 CSLOGISTIC UNMET_CLEAN(HIGH) BY DMDEDUC2 HIQ011 RIAGENDR
