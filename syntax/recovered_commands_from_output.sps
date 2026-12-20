@@ -18,13 +18,13 @@ FREQUENCIES
 * 2. COMPLEX SAMPLES LOGISTIC REGRESSION
 * Recorded in OUTPUT.docx (16-Dec-2026).
 * Dependent variable: UNMET_CLEAN; predictors: education, insurance, sex,
-* age, and income-to-poverty ratio; domain: AGE30PL.
+* age, and income-to-poverty ratio; domain: AGE30PLUS = 1 (30 and above).
 * ---------------------------------------------------------------------------.
 
 CSLOGISTIC UNMET_CLEAN(HIGH) BY DMDEDUC2 HIQ011 RIAGENDR
  WITH RIDAGEYR INDFMPIR
  /PLAN FILE='C:\PATH\TO\Dental_NHANES_Plan.csaplan'
- /DOMAIN VARIABLE=AGE30PL US(1.00)
+ /DOMAIN VARIABLE=AGE30PLUS US(1.00)
  /MODEL DMDEDUC2 HIQ011 RIAGENDR RIDAGEYR INDFMPIR
  /INTERCEPT INCLUDE=YES
  SHOW=YES
@@ -36,12 +36,12 @@ CSLOGISTIC UNMET_CLEAN(HIGH) BY DMDEDUC2 HIQ011 RIAGENDR
 * ---------------------------------------------------------------------------.
 * 3. COMPLEX SAMPLES GENERAL LINEAR MODEL
 * Recorded in OUTPUT.docx (15-Dec-2026).
-* Income-to-poverty ratio by unmet dental care; domain: AGE30PL.
+* Income-to-poverty ratio by unmet dental care; domain: AGE30PLUS = 1 (30 and above).
 * ---------------------------------------------------------------------------.
 
 CSGLM INDFMPIR BY UNMET_CLEAN
  /PLAN FILE='C:\PATH\TO\Dental_NHANES_Plan.csaplan'
- /DOMAIN VARIABLE=AGE30PL US(1.00)
+ /DOMAIN VARIABLE=AGE30PLUS US(1.00)
  /MODEL UNMET_CLEAN
  /INTERCEPT INCLUDE=YES
  SHOW=YES
@@ -51,12 +51,12 @@ CSGLM INDFMPIR BY UNMET_CLEAN
 * ---------------------------------------------------------------------------.
 * 4. ADDITIONAL COMPLEX SAMPLES GENERAL LINEAR MODEL EXCERPT
 * Recorded in OUTPUT.docx (15-Dec-2026).
-* Income-to-poverty ratio by OHQ770; domain: AGE30PL.
+* Income-to-poverty ratio by OHQ770; domain: AGE30PLUS.
 * ---------------------------------------------------------------------------.
 
 CSGLM INDFMPIR BY OHQ770
  /PLAN FILE='C:\PATH\TO\Dental_NHANES_Plan.csaplan'
- /DOMAIN VARIABLE=AGE30PL US(1.00)
+ /DOMAIN VARIABLE=AGE30PLUS US(1.00)
  /MODEL OHQ770.
 
 * End of recovered command excerpts.
