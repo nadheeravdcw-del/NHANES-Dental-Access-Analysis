@@ -33,7 +33,7 @@ Only public-use, de-identified NHANES data were used. Participant-level working 
 
 The saved SPSS output documents a merged working file of **9,254 records** and an adult-only working file of **4,741 records aged 30â€“80**. The primary survey-domain analysis is intended to retain the full survey file and define adults aged 30 years and above as a subpopulation, rather than deleting non-domain records before variance estimation.
 
-The recovered analysis command refers to the domain indicator `AGE30PL`. The uploaded SPSS plan specifies the survey design variables, but the actual `.sav` files still need to be opened in SPSS to verify the exact domain-variable name and coding. Do not assume `AGE30PL` and `AGE30PLUS` are interchangeable.
+The SPSS Variable View screenshot supplied during the audit confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered command excerpt has been updated to use `AGE30PLUS` with `US(1.00)` for the adult domain. This verifies the displayed variable label/coding, but does not establish that the saved prevalence and model outputs were rerun using this corrected command.
 
 ## Key variables
 
@@ -70,7 +70,7 @@ The primary adult-domain weighted prevalence estimate was **17.0% (95% CI 15.1%â
 
 The unweighted full-file frequency analysis reported 1,340 unmet-care responses among 8,367 valid observations (16.0%). This is not a survey-weighted prevalence estimate.
 
-The later logistic-regression output reported significant model effects for education, general health-insurance coverage, age and income-to-poverty ratio; sex was not statistically significant. The model output also reports limited design degrees of freedom and a small denominator df. Interpret inferential results cautiously, and verify the outcome event/reference coding in SPSS before translating coefficients into odds or directional claims.
+The later logistic-regression output reported significant model effects for education, general health-insurance coverage, age and income-to-poverty ratio; sex was not statistically significant. SPSS Variable View confirms `UNMET_CLEAN`: 0 = no unmet dental care and 1 = unmet dental care; therefore `UNMET_CLEAN(HIGH)` models unmet dental care as the event. This confirms the event category, but not the reference categories or directional interpretation of each coefficient. The model also reports limited design degrees of freedom; interpret inferential results cautiously.
 
 The saved output also contains exploratory oral-health impact analyses. The numerical tables should be checked before making quantitative claims about those associations.
 
@@ -92,7 +92,7 @@ The `syntax/` directory contains:
 - `01_data_import_merge_reconstructed.sps`: import, sort, merge and basic checking commands. The original saved library copy contains this same preparation workflow; it is not the complete statistical-analysis syntax.
 - `recovered_commands_from_output.sps`: statistical command excerpts reconstructed from the saved SPSS output report. It is not a complete original analysis syntax file and should not be treated as a turnkey script.
 
-File paths are placeholders. Verify variable names, domain coding, missing-value definitions and output against the original NHANES files before rerunning. The complete end-to-end workflow has not yet been independently reproduced from raw XPT files.
+File paths are placeholders. The adult-domain variable and outcome value labels have been checked in the supplied SPSS Variable View screenshot. Verify missing-value definitions, plan-to-output linkage and the saved estimates against a rerun before claiming full reproduction. The complete end-to-end workflow has not yet been independently reproduced from raw XPT files.
 
 ## Project status
 
