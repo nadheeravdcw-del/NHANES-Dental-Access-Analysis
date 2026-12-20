@@ -17,8 +17,10 @@ FREQUENCIES
 * ---------------------------------------------------------------------------.
 * 2. COMPLEX SAMPLES LOGISTIC REGRESSION
 * Recorded in OUTPUT.docx (16-Dec-2026).
-* Dependent variable: UNMET_CLEAN; predictors: education, insurance, sex,
-* age, and income-to-poverty ratio; domain: AGE30PLUS = 1 (30 and above).
+* Dependent variable: UNMET_CLEAN (0 = no unmet care; 1 = unmet care).
+* HIGH models category 1 (unmet care) as the event.
+* Predictors: education, insurance, sex, age, and income-to-poverty ratio.
+* Domain: AGE30PLUS = 1 (30 and above).
 * ---------------------------------------------------------------------------.
 
 CSLOGISTIC UNMET_CLEAN(HIGH) BY DMDEDUC2 HIQ011 RIAGENDR
@@ -51,7 +53,7 @@ CSGLM INDFMPIR BY UNMET_CLEAN
 * ---------------------------------------------------------------------------.
 * 4. ADDITIONAL COMPLEX SAMPLES GENERAL LINEAR MODEL EXCERPT
 * Recorded in OUTPUT.docx (15-Dec-2026).
-* Income-to-poverty ratio by OHQ770; domain: AGE30PLUS.
+* Income-to-poverty ratio by OHQ770; domain: AGE30PLUS = 1 (30 and above).
 * ---------------------------------------------------------------------------.
 
 CSGLM INDFMPIR BY OHQ770
