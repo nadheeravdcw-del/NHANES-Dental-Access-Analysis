@@ -33,7 +33,7 @@ Only public-use, de-identified NHANES data were used. Participant-level working 
 
 The saved SPSS output documents a merged working file of **9,254 records** and an adult-only working file of **4,741 records aged 30â€“80**. The primary survey-domain analysis is intended to retain the full survey file and define adults aged 30 years and above as a subpopulation, rather than deleting non-domain records before variance estimation.
 
-The SPSS Variable View screenshot supplied during the audit confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered command excerpt has been updated to use `AGE30PLUS` with `US(1.00)` for the adult domain. This verifies the displayed variable label/coding, but does not establish that the saved prevalence and model outputs were rerun using this corrected command.
+The current SPSS Variable View screenshot confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. However, the saved 15-Dec logistic output records the domain variable as `AGE30PL`, not `AGE30PLUS`. The current recovered command has been updated to `AGE30PLUS`, but the saved estimates have not been rerun with it; therefore the existing output cannot yet be assumed to match the current dataset.
 
 ## Key variables
 
@@ -70,7 +70,7 @@ The primary adult-domain weighted prevalence estimate was **17.0% (95% CI 15.1%â
 
 The unweighted full-file frequency analysis reported 1,340 unmet-care responses among 8,367 valid observations (16.0%). This is not a survey-weighted prevalence estimate.
 
-The later logistic-regression output reported significant model effects for education, general health-insurance coverage, age and income-to-poverty ratio; sex was not statistically significant. SPSS Variable View confirms `UNMET_CLEAN`: 0 = no unmet dental care and 1 = unmet dental care; therefore `UNMET_CLEAN(HIGH)` models unmet dental care as the event. This confirms the event category, but not the reference categories or directional interpretation of each coefficient. The model also reports limited design degrees of freedom; interpret inferential results cautiously.
+The later logistic-regression output reported significant model effects for education, general health-insurance coverage, age and income-to-poverty ratio; sex was not statistically significant. SPSS Variable View confirms `UNMET_CLEAN`: 0 = no unmet dental care and 1 = unmet dental care; the saved logistic output explicitly identifies **No unmet dental care** as the dependent response category and **Unmet dental care** as the reference category. Thus the reported coefficients describe the no-unmet versus unmet contrast, not unmet versus no-unmet. Do not reverse coefficient directions or interpret odds ratios without rerunning or carefully transforming the model. The model also reports limited design degrees of freedom; interpret inferential results cautiously.
 
 The saved output also contains exploratory oral-health impact analyses. The numerical tables should be checked before making quantitative claims about those associations.
 
