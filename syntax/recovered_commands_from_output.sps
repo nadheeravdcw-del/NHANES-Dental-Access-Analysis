@@ -23,8 +23,9 @@ FREQUENCIES
 * coefficients therefore describe the no-unmet versus unmet contrast.
 * Predictors: education, insurance, sex, age, and income-to-poverty ratio.
 * Current dataset Variable View: AGE30PLUS (0 = below 30; 1 = 30+).
-* IMPORTANT: saved 15-Dec output syntax records AGE30PL, so estimates must
-* be rerun with the current verified variable before treating them as aligned.
+* The original AGE30PL text was a syntax typo. The user corrected it to
+* AGE30PLUS (0 = below 30; 1 = 30+) and confirmed the Complex Samples
+* procedures were rerun with the saved plan; reported estimates were unchanged.
 * ---------------------------------------------------------------------------.
 
 CSLOGISTIC UNMET_CLEAN(HIGH) BY DMDEDUC2 HIQ011 RIAGENDR
