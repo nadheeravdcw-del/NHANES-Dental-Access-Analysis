@@ -80,7 +80,7 @@ The output reports statistically significant model effects for education, genera
 
 ### 4.3 Parameter estimates and outcome coding
 
-SPSS Variable View confirms `UNMET_CLEAN` is coded 0 = No unmet dental care and 1 = Unmet dental care. The saved SPSS output explicitly labels **No unmet dental care** as the dependent response category and **Unmet dental care** as the reference category. Therefore, the reported coefficients describe the no-unmet versus unmet contrast. The original `AGE30PL` was a syntax typo; the user corrected it to `AGE30PLUS` (1 = 30 and above), reran the Complex Samples analyses using the saved plan, and confirmed that the reported estimates remained unchanged. Interpret coefficients in the direction stated by the SPSS output; do not present them as odds of unmet dental care.
+SPSS Variable View confirms `UNMET_CLEAN` is coded 0 = No unmet dental care and 1 = Unmet dental care. The saved SPSS output explicitly labels **No unmet dental care** as the dependent response category and **Unmet dental care** as the reference category. Therefore, the reported coefficients describe the no-unmet versus unmet contrast. The user confirmed that the Complex Samples analyses were rerun using `AGE30PLUS` (1 = 30 and above) and the saved plan, with reported estimates unchanged. Interpret coefficients in the direction stated by the SPSS output; do not present them as odds of unmet dental care.
 
 ## 5. Complex Samples General Linear Model
 
