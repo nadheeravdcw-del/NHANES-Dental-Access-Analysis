@@ -78,7 +78,7 @@ The output reports statistically significant model effects for education, genera
 
 ### 4.3 Parameter estimates and outcome coding
 
-SPSS Variable View confirms `UNMET_CLEAN` is coded 0 = No unmet dental care and 1 = Unmet dental care. The recovered command uses `UNMET_CLEAN(HIGH)`, so the modelled event is unmet dental care. However, the previously transcribed parameter table labels a response category of “No unmet dental care” and a reference category of “Unmet dental care.” That apparent conflict between the parameter-table labels and the command's requested event remains unresolved. **Do not interpret coefficient direction or convert coefficients into odds ratios until the original SPSS parameter table and event/reference coding are reconciled.**
+SPSS Variable View confirms `UNMET_CLEAN` is coded 0 = No unmet dental care and 1 = Unmet dental care. The saved SPSS output explicitly labels **No unmet dental care** as the dependent response category and **Unmet dental care** as the reference category. Therefore, the reported coefficients describe the no-unmet versus unmet contrast. The current SPSS Variable View confirms the numeric labels (0 = no unmet; 1 = unmet), but the saved output's domain syntax uses `AGE30PL`, whereas the current open dataset shows `AGE30PLUS`. The existing output has not been rerun with the corrected domain variable. Interpret the coefficients only in the direction stated by the output; do not present them as odds of unmet dental care.
 
 ## 5. Complex Samples General Linear Model
 
@@ -115,4 +115,4 @@ The project includes OHQ620 (mouth pain), OHQ640 (difficulty with usual activiti
 
 The output supports reporting a 17.0% adult-domain weighted prevalence estimate and the listed model-level tests. It does not justify causal conclusions. General health-insurance coverage should not be described as dental-insurance coverage.
 
-The regression output has limited design degrees of freedom. The outcome event category and adult-domain variable coding have now been checked in the supplied Variable View screenshot. The parameter-table label conflict, whether prior outputs used the corrected domain variable, and the exact plan used for each procedure remain verification items. The results should be regarded as a documented analysis of saved SPSS output, not as a fully independently reproduced analysis.
+The regression output has limited design degrees of freedom. The numeric outcome labels and current adult-domain variable coding have been checked in the supplied Variable View screenshot. The saved model's response/reference category is now identified from its parameter table. Whether the prior output used the same adult-domain variable as the current dataset, and the exact plan used for each procedure, remain verification items. The results should be regarded as a documented analysis of saved SPSS output, not as a fully independently reproduced analysis.
