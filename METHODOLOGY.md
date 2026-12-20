@@ -20,7 +20,7 @@ The files were imported into IBM SPSS Statistics, sorted by `SEQN`, and matched 
 
 The target analytic population is adults aged 30 years and above. The saved output documents 4,741 records in a separate adult-only working file.
 
-For design-based domain estimation, the full survey file should be retained and the age group specified as a subpopulation/domain. The SPSS Variable View confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered Complex Samples command excerpt has been corrected to use `AGE30PLUS` with `US(1.00)`. The original `AGE30PL` was a syntax typo; the user corrected it to `AGE30PLUS` and confirmed rerunning the Complex Samples procedures with the corrected domain variable and saved plan. Reported estimates remained unchanged. The separate adult-only SAV file should not replace the full design file for domain variance estimation.
+For design-based domain estimation, the full survey file should be retained and the age group specified as a subpopulation/domain. The SPSS Variable View confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered Complex Samples command excerpt has been corrected to use `AGE30PLUS` with `US(1.00)`. The user confirmed rerunning the Complex Samples procedures with `AGE30PLUS` and the saved plan; reported estimates remained unchanged. The separate adult-only SAV file should not replace the full design file for domain variance estimation.
 
 ## 4. Outcome definition
 
