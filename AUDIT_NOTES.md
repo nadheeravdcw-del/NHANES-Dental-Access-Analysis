@@ -30,12 +30,10 @@ Audit date: 20 December 2026
 - Clarified that the repository does not contain a validated, complete end-to-end analysis syntax.
 
 ## Outstanding verification before a DOI release
-1. Open `Dental_Master.sav` in SPSS and verify variable names, value labels and missing-value definitions for `UNMET_CLEAN`, `AGE30PL` (or the actual adult-domain variable), `AGE30PLUS`, and the survey design fields.
-2. Confirm that the saved `.csaplan` is the exact plan used for the 17.0% table, logistic model and GLM.
-3. Confirm the logistic outcome event and reference category from the SPSS output/Variable View; then reconcile the coefficient table.
-4. Re-run the analysis from the original NHANES XPT files with the full survey file retained for domain estimation and compare all reported estimates.
-5. Verify secondary OHQ620/OHQ640/OHQ680 analyses with their exact weighted estimates, standard errors, confidence intervals and denominators.
-6. Consider whether the logistic model is statistically reliable given its limited denominator degrees of freedom and reported quasi-complete-separation warning in an earlier run.
+1. Confirm that the saved `.csaplan` is the exact plan used for the 17.0% table, logistic model and GLM.
+2. Re-run the analyses with the corrected `AGE30PLUS` domain variable and compare the output against the transcribed results; the repository syntax remains recovered command excerpts, not a complete validated analysis script.
+3. Verify secondary OHQ620/OHQ640/OHQ680 analyses with their exact weighted estimates, standard errors, confidence intervals and denominators before presenting them as findings.
+4. Assess the logistic model's reliability given its limited denominator degrees of freedom and the reported quasi-complete-separation warning in an earlier run.
 
 ## Binary-file validation limitation
 The three uploaded `.sav` files were identified as SPSS system files, but a compatible SAV reader was not available in the execution environment. Their internal records, variable metadata, data consistency and equivalence were therefore not directly validated here. No claim of a successful binary-level comparison is made.
