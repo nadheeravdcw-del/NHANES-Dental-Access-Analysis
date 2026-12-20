@@ -4,7 +4,7 @@
 
 The saved SPSS output documents 9,254 records in the merged NHANES 2017–2018 working dataset and 4,741 records in the adult-only file (ages 30–80).
 
-The separate adult-only file is not a substitute for the full dataset when estimating domain variances. The recovered Complex Samples commands specify an adult-domain indicator named `AGE30PL`; its exact coding should be confirmed in the master SAV file before rerunning.
+The separate adult-only file is not a substitute for the full dataset when estimating domain variances. The SPSS Variable View screenshot confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered command excerpt was corrected to use `AGE30PLUS = 1` for the adult domain. The reported estimates have not yet been rerun with this corrected command.
 
 The saved logistic-regression output reports 4,683 valid and 4,571 invalid records across the working file. The General Linear Model output reports 7,244 valid and 2,010 invalid records. These are procedure-level case counts and should not be presented as adult-only sample sizes without checking the domain-specific case-processing output.
 
@@ -78,9 +78,7 @@ The output reports statistically significant model effects for education, genera
 
 ### 4.3 Parameter estimates and outcome coding
 
-The previously transcribed parameter table contains coefficients for a stated response category of “No unmet dental care” and a stated reference category of “Unmet dental care.” However, the recovered command uses `UNMET_CLEAN(HIGH)`, which requests the higher-coded outcome category. The exact numeric recode and value labels have not yet been checked in the master SAV file.
-
-**Accordingly, coefficient direction and category-specific interpretation are withheld pending verification of the `UNMET_CLEAN` value labels and the SPSS parameter table.** The coefficients must not be converted into odds ratios or interpreted directionally until that check is complete.
+SPSS Variable View confirms `UNMET_CLEAN` is coded 0 = No unmet dental care and 1 = Unmet dental care. The recovered command uses `UNMET_CLEAN(HIGH)`, so the modelled event is unmet dental care. However, the previously transcribed parameter table labels a response category of “No unmet dental care” and a reference category of “Unmet dental care.” That apparent conflict between the parameter-table labels and the command's requested event remains unresolved. **Do not interpret coefficient direction or convert coefficients into odds ratios until the original SPSS parameter table and event/reference coding are reconciled.**
 
 ## 5. Complex Samples General Linear Model
 
@@ -117,4 +115,4 @@ The project includes OHQ620 (mouth pain), OHQ640 (difficulty with usual activiti
 
 The output supports reporting a 17.0% adult-domain weighted prevalence estimate and the listed model-level tests. It does not justify causal conclusions. General health-insurance coverage should not be described as dental-insurance coverage.
 
-The regression output has limited design degrees of freedom. The outcome event coding, domain variable coding and exact plan used for each output procedure remain verification items. The results should be regarded as a documented analysis of saved SPSS output, not as a fully independently reproduced analysis.
+The regression output has limited design degrees of freedom. The outcome event category and adult-domain variable coding have now been checked in the supplied Variable View screenshot. The parameter-table label conflict, whether prior outputs used the corrected domain variable, and the exact plan used for each procedure remain verification items. The results should be regarded as a documented analysis of saved SPSS output, not as a fully independently reproduced analysis.
