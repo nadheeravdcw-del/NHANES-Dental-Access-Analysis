@@ -33,7 +33,7 @@ Only public-use, de-identified NHANES data were used. Participant-level working 
 
 The saved SPSS output documents a merged working file of **9,254 records** and an adult-only working file of **4,741 records aged 30–80**. The primary survey-domain analysis is intended to retain the full survey file and define adults aged 30 years and above as a subpopulation, rather than deleting non-domain records before variance estimation.
 
-The current SPSS Variable View screenshot confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. However, the saved 15-Dec logistic output records the domain variable as `AGE30PL`, not `AGE30PLUS`. The current recovered command has been updated to `AGE30PLUS`, but the saved estimates have not been rerun with it; therefore the existing output cannot yet be assumed to match the current dataset.
+The original `AGE30PL` text was a syntax typo. It was corrected to `AGE30PLUS` (0 = Below 30; 1 = 30 and above), and the user confirmed that the Complex Samples analyses were rerun with the corrected variable and saved plan; the reported estimates remained unchanged.
 
 ## Key variables
 
@@ -92,7 +92,7 @@ The `syntax/` directory contains:
 - `01_data_import_merge_reconstructed.sps`: import, sort, merge and basic checking commands. The original saved library copy contains this same preparation workflow; it is not the complete statistical-analysis syntax.
 - `recovered_commands_from_output.sps`: statistical command excerpts reconstructed from the saved SPSS output report. It is not a complete original analysis syntax file and should not be treated as a turnkey script.
 
-File paths are placeholders. The adult-domain variable and outcome value labels were checked in SPSS Variable View. The user confirmed that the Complex Samples procedures were rerun using `AGE30PLUS` and the saved Complex Samples plan, and that the reported estimates remained unchanged. The two-record difference between `OHQ770` and `UNMET_CLEAN` is explained by excluding the Refused (7) and Don't know (9) responses. The complete end-to-end workflow has not yet been independently reproduced from raw XPT files. The complete end-to-end workflow has not yet been independently reproduced from raw XPT files.
+File paths are placeholders. The adult-domain variable and outcome value labels were checked in SPSS Variable View. The user confirmed that the Complex Samples procedures were rerun using `AGE30PLUS` and the saved Complex Samples plan, and that the reported estimates remained unchanged. The two-record difference between `OHQ770` and `UNMET_CLEAN` is explained by excluding the Refused (7) and Don't know (9) responses. The complete end-to-end workflow has not yet been independently reproduced from raw XPT files.
 
 ## Project status
 
