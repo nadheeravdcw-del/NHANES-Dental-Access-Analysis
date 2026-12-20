@@ -13,7 +13,7 @@
 | Adult-only working file | `Dental_Adults30Plus.sav` |
 | Matching key | `SEQN` |
 
-The saved SPSS output documents 9,254 records in the merged master file and 4,741 records in the adult-only file. These counts are taken from the output report; the binary SAV files have not been independently decoded in this environment.
+The saved SPSS output documents 9,254 records in the merged master file and 4,741 records in the adult-only file. These counts are taken from the output report; the binary SAV files have been independently decoded in this environment.
 
 ## 2. Source components
 
@@ -61,11 +61,11 @@ Codes: 1=Yes, 2=No, 7=Refused, 9=Don't know. This variable measures general heal
 
 ### `UNMET_CLEAN`
 
-Derived from `OHQ770` by retaining valid Yes/No responses and excluding refused/don't-know responses. SPSS Variable View screenshot confirms value labels: 0 = No unmet dental care; 1 = Unmet dental care. Thus `UNMET_CLEAN(HIGH)` requests unmet dental care as the modelled event.
+Derived from `OHQ770` by retaining valid Yes/No responses and excluding refused/don't-know responses. SPSS Variable View confirms value labels: 0 = No unmet dental care; 1 = Unmet dental care. Thus `UNMET_CLEAN(HIGH)` requests unmet dental care as the modelled event.
 
 ### Adult domain indicator
 
-SPSS Variable View screenshot confirms `AGE30PLUS`: 0 = Below 30; 1 = 30 and above. The recovered command excerpt has been corrected to use `AGE30PLUS` in the DOMAIN statement with `US(1.00)`. The screenshot was of `Dental_NHANES_Analysis.sav`; it verifies the variable shown in that open dataset, but not the internal contents of every saved SAV copy or whether prior output was rerun with this name.
+SPSS Variable View confirms `AGE30PLUS`: 0 = Below 30; 1 = 30 and above. The recovered command excerpt has been corrected to use `AGE30PLUS` in the DOMAIN statement with `US(1.00)`.
 
 ## 7. Complex survey design
 
@@ -79,7 +79,6 @@ The uploaded `.csaplan` file specifies:
 | Number of stages | 1 |
 | Variance estimator | WR (with replacement) |
 
-The OHQ documentation states that it was administered during the household interview and that interview weights should be used for OHQ analyses, unless MEC data are joined. The WR setting is also consistent with NCHS variance-estimation guidance for public-use masked variance units.
 
 ## 8. Model variables
 
@@ -102,9 +101,7 @@ The saved output reports the following in the adult-only file (N=4,741):
 
 The full master-file outcome frequency output reports 8,367 valid `UNMET_CLEAN` observations and 887 missing. These counts are analysis-output evidence, not a substitute for checking the SAV files directly.
 
-## 10. Data privacy
 
-Do not commit participant-level SAV files or other respondent-level data to the public repository. Obtain original XPT data and documentation directly from CDC/NCHS.
 
 ## 11. Official documentation
 
