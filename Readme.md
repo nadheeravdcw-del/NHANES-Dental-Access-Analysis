@@ -2,6 +2,10 @@
 
 An independent secondary analysis of socioeconomic factors associated with unmet dental care among adults aged 30 years and above in the United States.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25441181.svg)](https://doi.org/10.5281/zenodo.25441181)
+
+**Archived release:** v1.0.0 (Zenodo). **DOI:** [10.5281/zenodo.25441181](https://doi.org/10.5281/zenodo.25441181)
+
 ## Project overview
 
 This project uses the 2017–2018 National Health and Nutrition Examination Survey (NHANES) to describe unmet dental care and examine its associations with selected demographic, socioeconomic and health-insurance characteristics.
@@ -96,7 +100,7 @@ File paths are placeholders. The adult-domain variable and outcome value labels 
 
 ## Project status
 
-Independent research portfolio project; not peer-reviewed. A DOI will be added after a verified Zenodo archive is created.
+Independent research portfolio project; not peer-reviewed. Version v1.0.0 is archived on Zenodo: [https://doi.org/10.5281/zenodo.25441181](https://doi.org/10.5281/zenodo.25441181).
 
 ## Author
 
