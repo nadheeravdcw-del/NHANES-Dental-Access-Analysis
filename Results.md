@@ -4,7 +4,7 @@
 
 The saved SPSS output documents 9,254 records in the merged NHANES 2017–2018 working dataset and 4,741 records in the adult-only file (ages 30–80).
 
-The separate adult-only file is not a substitute for the full dataset when estimating domain variances. The SPSS Variable View screenshot confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered command excerpt was corrected to use `AGE30PLUS = 1` for the adult domain. The reported estimates have not yet been rerun with this corrected command.
+The separate adult-only file is not a substitute for the full dataset when estimating domain variances. The SPSS Variable View screenshot confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The original `AGE30PL` was a syntax typo; it was corrected to `AGE30PLUS`, and the user confirmed rerunning the Complex Samples analyses with the corrected domain variable and saved plan. Reported estimates remained unchanged.
 
 The saved logistic-regression output reports 4,683 valid and 4,571 invalid records across the working file. The General Linear Model output reports 7,244 valid and 2,010 invalid records. These are procedure-level case counts and should not be presented as adult-only sample sizes without checking the domain-specific case-processing output.
 
@@ -32,6 +32,8 @@ The saved Complex Samples Tables output reports the following estimate for adult
 | Standard error | 0.9 percentage points |
 | 95% confidence interval | **15.1%–19.1%** |
 | Unweighted valid observations | 4,661 |
+
+The adult `OHQ770` frequency had 4,663 valid responses. One Refused (7) and one Don't know (9) response were excluded when deriving `UNMET_CLEAN`, accounting for the two-observation difference.
 | Unweighted observations with unmet dental care | 980 |
 | Unweighted observations without unmet dental care | 3,681 |
 
