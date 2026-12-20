@@ -66,7 +66,7 @@ Documented procedures include weighted prevalence estimation, categorical compar
 
 ## Selected findings reported by the saved SPSS output
 
-The primary adult-domain weighted prevalence estimate was **17.0% (95% CI 15.1%–19.1%)**, with 4,661 unweighted valid observations in the corresponding table.
+The primary adult-domain weighted prevalence estimate was **17.0% (95% CI 15.1%–19.1%)**, with 4,661 unweighted valid observations in the corresponding table. The adult `OHQ770` frequency had 4,663 valid responses; two special responses (Refused=7 and Don't know=9) were excluded when deriving `UNMET_CLEAN`, leaving 4,661 valid analytic observations.
 
 The unweighted full-file frequency analysis reported 1,340 unmet-care responses among 8,367 valid observations (16.0%). This is not a survey-weighted prevalence estimate.
 
@@ -92,7 +92,7 @@ The `syntax/` directory contains:
 - `01_data_import_merge_reconstructed.sps`: import, sort, merge and basic checking commands. The original saved library copy contains this same preparation workflow; it is not the complete statistical-analysis syntax.
 - `recovered_commands_from_output.sps`: statistical command excerpts reconstructed from the saved SPSS output report. It is not a complete original analysis syntax file and should not be treated as a turnkey script.
 
-File paths are placeholders. The adult-domain variable and outcome value labels have been checked in the supplied SPSS Variable View screenshot. Verify missing-value definitions, plan-to-output linkage and the saved estimates against a rerun before claiming full reproduction. The complete end-to-end workflow has not yet been independently reproduced from raw XPT files.
+File paths are placeholders. The adult-domain variable and outcome value labels were checked in SPSS Variable View. The user confirmed that the Complex Samples procedures were rerun using `AGE30PLUS` and the saved Complex Samples plan, and that the reported estimates remained unchanged. The two-record difference between `OHQ770` and `UNMET_CLEAN` is explained by excluding the Refused (7) and Don't know (9) responses. The complete end-to-end workflow has not yet been independently reproduced from raw XPT files. The complete end-to-end workflow has not yet been independently reproduced from raw XPT files.
 
 ## Project status
 
