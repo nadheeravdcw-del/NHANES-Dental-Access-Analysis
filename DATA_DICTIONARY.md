@@ -45,7 +45,7 @@ For `DMDEDUC2`, codes 1–5 are substantive education categories; 7 (refused) an
 | `OHQ640` | Frequency of difficulty doing usual jobs/attending school because of teeth, mouth or denture problems | Secondary oral-health measure |
 | `OHQ680` | Frequency of feeling self-conscious/embarrassed because of teeth, mouth or dentures | Secondary oral-health measure |
 
-For `OHQ770`: 1=Yes, 2=No, 7=Refused, 9=Don't know. Codes 7 and 9 are not valid Yes/No outcome categories.
+For `OHQ770`: 1=Yes, 2=No, 7=Refused, 9=Don't know. Codes 7 and 9 are not valid Yes/No outcome categories. In the adult frequency output, `OHQ770` had 4,663 valid responses; the two special responses (7 and 9) were excluded when creating `UNMET_CLEAN`, leaving 4,661 valid analytic observations.
 
 For `OHQ620`, `OHQ640` and `OHQ680`, the standard response categories are 1=Very often, 2=Fairly often, 3=Occasionally, 4=Hardly ever, 5=Never, with 7=Refused and 9=Don't know. Consult the cycle-specific codebook for variable-specific eligibility and coding.
 
@@ -95,7 +95,7 @@ The saved SPSS parameter table identifies No unmet dental care as the dependent 
 
 The saved output reports the following in the adult-only file (N=4,741):
 - `INDFMPIR`: 4,072 valid; 669 missing.
-- `OHQ770`: 4,663 valid; 78 missing.
+- `OHQ770`: 4,663 valid; 78 missing in the adult-only frequency output. Two of those valid raw responses were special codes (7 and 9) excluded from `UNMET_CLEAN`; the cleaned outcome therefore has 4,661 valid observations.
 - `DMDEDUC2`: 4,741 non-system-missing, including special response codes 7 and 9.
 - `RIAGENDR`, `HIQ011`, `OHQ620`, `OHQ640`, `OHQ680`: 4,741 valid in the reported frequency output.
 
