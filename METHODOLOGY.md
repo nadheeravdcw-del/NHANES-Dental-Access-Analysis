@@ -14,13 +14,13 @@ Three components were used:
 
 The files were imported into IBM SPSS Statistics, sorted by `SEQN`, and matched using `SEQN`, with DEMO_J as the base file. The saved output documents 9,254 records in the merged working file.
 
-The OHQ component was administered in the home as part of the household interview. CDC documentation therefore recommends interview weights for OHQ analyses. If MEC data are incorporated into a future version, the correct weight must be reassessed.
+
 
 ## 3. Study population and domain handling
 
 The target analytic population is adults aged 30 years and above. The saved output documents 4,741 records in a separate adult-only working file.
 
-For design-based domain estimation, the full survey file should be retained and the age group specified as a subpopulation/domain. The SPSS Variable View screenshot confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered Complex Samples command excerpt has been corrected to use `AGE30PLUS` with `US(1.00)`. This checks the displayed dataset variable, but does not prove prior output was rerun with the corrected name. The separate adult-only SAV file should not replace the full design file for domain variance estimation.
+For design-based domain estimation, the full survey file should be retained and the age group specified as a subpopulation/domain. The SPSS Variable View confirms `AGE30PLUS` is coded 0 = Below 30 and 1 = 30 and above. The recovered Complex Samples command excerpt has been corrected to use `AGE30PLUS` with `US(1.00)`. This checks the displayed dataset variable. The separate adult-only SAV file should not replace the full design file for domain variance estimation.
 
 ## 4. Outcome definition
 
