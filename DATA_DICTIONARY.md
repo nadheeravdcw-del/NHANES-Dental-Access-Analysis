@@ -61,11 +61,11 @@ Codes: 1=Yes, 2=No, 7=Refused, 9=Don't know. This variable measures general heal
 
 ### `UNMET_CLEAN`
 
-Derived from `OHQ770` by retaining valid Yes/No responses and excluding refused/don't-know responses. The precise numeric recode and value labels must be confirmed in the SPSS Variable View before interpreting model event direction.
+Derived from `OHQ770` by retaining valid Yes/No responses and excluding refused/don't-know responses. SPSS Variable View screenshot confirms value labels: 0 = No unmet dental care; 1 = Unmet dental care. Thus `UNMET_CLEAN(HIGH)` requests unmet dental care as the modelled event.
 
 ### Adult domain indicator
 
-The recovered Complex Samples command uses `AGE30PL` in its DOMAIN statement. The uploaded adult-only dataset name indicates a 30+ subset, but the exact domain variable and coding in `Dental_Master.sav` have not yet been independently checked. Confirm that the domain indicator is 1 for age 30+ and 0 otherwise, or document the actual coding. Do not silently substitute `AGE30PLUS` for `AGE30PL`.
+SPSS Variable View screenshot confirms `AGE30PLUS`: 0 = Below 30; 1 = 30 and above. The recovered command excerpt has been corrected to use `AGE30PLUS` in the DOMAIN statement with `US(1.00)`. The screenshot was of `Dental_NHANES_Analysis.sav`; it verifies the variable shown in that open dataset, but not the internal contents of every saved SAV copy or whether prior output was rerun with this name.
 
 ## 7. Complex survey design
 
@@ -84,13 +84,13 @@ The OHQ documentation states that it was administered during the household inter
 ## 8. Model variables
 
 The recovered logistic-regression command specifies:
-- Outcome: `UNMET_CLEAN`, with the command option `(HIGH)`.
+- Outcome: `UNMET_CLEAN` (0 = no unmet dental care; 1 = unmet dental care), with the command option `(HIGH)`; unmet dental care is the event.
 - Categorical predictors: `DMDEDUC2`, `HIQ011`, `RIAGENDR`.
 - Continuous predictors: `RIDAGEYR`, `INDFMPIR`.
-- Domain: `AGE30PL`.
+- Domain: `AGE30PLUS = 1` (30 and above).
 - Plan: `Dental_NHANES_Plan.csaplan`.
 
-Because `(HIGH)` requests the higher-coded outcome category, confirm the numeric value labels for `UNMET_CLEAN` before describing which outcome is modelled as the event or interpreting coefficient direction.
+Because `(HIGH)` requests the higher-coded outcome category, the verified labels mean unmet dental care is the modelled event. Confirm reference categories and parameter-table coding before interpreting coefficient direction.
 
 ## 9. Missing data and sample counts
 
